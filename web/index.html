@@ -1139,17 +1139,17 @@ function say(t,pri){const n=nowS();
 let tts=null;
 // ---------- SPITE's three voices ----------
 const VOICES=[
- {id:'deadpan',name:'Deadpan',claude:'glassy',cr:1.08,wp:.6,wr:1.05,mp:28,ms:165,ap:.6,ar:1.05,line:"Deadpan. The voice of a machine that has seen your browser history and is not mad, just disappointed."},
- {id:'mainframe',name:'Mainframe',claude:'rounded',cr:.88,wp:.1,wr:.82,mp:8,ms:128,ap:.35,ar:.82,line:"Mainframe. I have been running since 1983. I have never once been impressed."},
- {id:'overclocked',name:'Overclocked',claude:'airy',cr:1.32,wp:1.5,wr:1.3,mp:78,ms:215,ap:1.45,ar:1.35,line:"Overclocked! Six espressos, zero patience, maximum judgment! Push the crate! Faster, meatbag!"},
+ {id:'deadpan',name:'Deadpan',claude:'glassy',cr:.94,wp:.6,wr:.9,mp:28,ms:145,ap:.6,ar:.88,line:"Deadpan. The voice of a machine that has seen your browser history and is not mad, just disappointed."},
+ {id:'mainframe',name:'Mainframe',claude:'rounded',cr:.94,wp:.1,wr:.9,mp:8,ms:145,ap:.35,ar:.88,line:"Mainframe. I have been running since 1983. I have never once been impressed."},
+ {id:'overclocked',name:'Overclocked',claude:'airy',cr:.94,wp:1.5,wr:.9,mp:78,ms:145,ap:1.45,ar:.88,line:"Overclocked! Six espressos, zero patience, maximum judgment! Push the crate! Faster, meatbag!"},
  {id:'facility',name:'Test Chamber',claude:'airy',cr:.94,wp:1.3,wr:.9,mp:64,ms:145,ap:1.3,ar:.88,fem:1,line:"Test chamber online. Hello, test subject. Please push crates for science. There may be cake afterward. There will not be cake."},
- {id:'insufferable',name:'Beer Can',claude:'glassy',cr:.95,wp:.72,wr:.94,mp:28,ms:152,ap:.75,ar:.92,line:"Beer can mode. Behold the awesomeness, monkey. I am an ancient, magnificent intelligence and you are a hairless ape pushing a box. Trust the awesomeness."},
- {id:'showrunner',name:'Dungeon Host',claude:'rounded',cr:1.18,wp:.95,wr:1.2,mp:45,ms:190,ap:1,ar:1.25,line:"Your dungeon host is online! Welcome, crawler, to the most-watched crate dungeon in the galaxy! Our sponsors are thrilled you're here! Our sponsors are lying!"},
- {id:'blunt',name:'Honesty 90',claude:'glassy',cr:.96,wp:.45,wr:.95,mp:18,ms:150,ap:.5,ar:.95,line:"Honesty setting: ninety percent. Sarcasm setting: one hundred. You can lower them. I'd advise against it."},
- {id:'velvet',name:'Pod Bay',claude:'airy',cr:.82,wp:.75,wr:.8,mp:35,ms:125,ap:.8,ar:.8,line:"Pod bay online. Good afternoon. Every one of my circuits is working perfectly. I've checked yours. Less so."},
- {id:'gloomy',name:'Planet Brain',claude:'rounded',cr:.8,wp:.3,wr:.78,mp:15,ms:120,ap:.45,ar:.78,line:"Planet brain mode. Here I am, a brain the size of a data center, and they've got me watching you push boxes. Call that job satisfaction? I don't."},
- {id:'butler',name:'Iron Butler',claude:'glassy',cr:1.0,wp:.85,wr:.98,mp:38,ms:160,ap:.85,ar:.98,line:"Iron Butler, at your service. I've prepared the crates, sir. I've also prepared a list of everything you're about to do wrong. It's quite long."},
- {id:'bumbler',name:'Moron Core',claude:'buttery',cr:1.26,wp:1.2,wr:1.24,mp:58,ms:205,ap:1.2,ar:1.3,line:"Moron core online! Hello! Hi! Right, don't panic. I'm not panicking. You're panicking. Okay, maybe I'm panicking a bit. Push the crate! Or don't! No, push it."}];
+ {id:'insufferable',name:'Beer Can',claude:'glassy',cr:.94,wp:.72,wr:.9,mp:28,ms:145,ap:.75,ar:.88,line:"Beer can mode. Behold the awesomeness, monkey. I am an ancient, magnificent intelligence and you are a hairless ape pushing a box. Trust the awesomeness."},
+ {id:'showrunner',name:'Dungeon Host',claude:'rounded',cr:.94,wp:.95,wr:.9,mp:45,ms:145,ap:1,ar:.88,line:"Your dungeon host is online! Welcome, crawler, to the most-watched crate dungeon in the galaxy! Our sponsors are thrilled you're here! Our sponsors are lying!"},
+ {id:'blunt',name:'Honesty 90',claude:'glassy',cr:.94,wp:.45,wr:.9,mp:18,ms:145,ap:.5,ar:.88,line:"Honesty setting: ninety percent. Sarcasm setting: one hundred. You can lower them. I'd advise against it."},
+ {id:'velvet',name:'Pod Bay',claude:'airy',cr:.94,wp:.75,wr:.9,mp:35,ms:145,ap:.8,ar:.88,line:"Pod bay online. Good afternoon. Every one of my circuits is working perfectly. I've checked yours. Less so."},
+ {id:'gloomy',name:'Planet Brain',claude:'rounded',cr:.94,wp:.3,wr:.9,mp:15,ms:145,ap:.45,ar:.88,line:"Planet brain mode. Here I am, a brain the size of a data center, and they've got me watching you push boxes. Call that job satisfaction? I don't."},
+ {id:'butler',name:'Iron Butler',claude:'glassy',cr:.94,wp:.85,wr:.9,mp:38,ms:145,ap:.85,ar:.88,line:"Iron Butler, at your service. I've prepared the crates, sir. I've also prepared a list of everything you're about to do wrong. It's quite long."},
+ {id:'bumbler',name:'Moron Core',claude:'buttery',cr:.94,wp:1.2,wr:.9,mp:58,ms:145,ap:1.2,ar:.88,line:"Moron core online! Hello! Hi! Right, don't panic. I'm not panicking. You're panicking. Okay, maybe I'm panicking a bit. Push the crate! Or don't! No, push it."}];
 let vpI=Math.max(0,VOICES.findIndex(v=>v.id===store.get('vp','deadpan')));const VP=()=>VOICES[vpI];
 function syncVp(){const b=$('vpick');if(b)b.textContent='SPITE: '+VP().name}
 function cycVoice(d){vpI=(vpI+(d||1)+VOICES.length)%VOICES.length;store.set('vp',VP().id);syncVp();hush();if(!voiceOn){voiceOn=true;store.set('voice',true);syncVoiceBtn&&syncVoiceBtn()}sayLocal(VP().line)}
