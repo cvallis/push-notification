@@ -602,7 +602,7 @@ if(!MODES[mode])mode='spiteful';
 let players=store.get('players','solo');if(players==='online'||!['solo','local'].includes(players))players='solo';
 let unlocked=store.get('unlocked',1),best=store.get('best2',{});
 let volM=store.get('volM',60)/100,volV=store.get('volV',40)/100;
-let sfxOn=store.get('sfx',true),musicOn=false,voiceOn=store.get('voice',true),ccOn=store.get('cc',true),ccLand=store.get('ccLand',true),gestured=false;
+let sfxOn=store.get('sfx',true),musicOn=false,voiceOn=store.get('voice',true),ccOn=store.get('cc',true),gestured=false;
 let G,S,hist,moves,over,lastStall,slowSaid,curMode;
 let lastStars=0;let stars=store.get('stars',{});if(!stars||typeof stars!=='object')stars={};
 let hintDir=null,hintUsed=false,hinting=false,deadNow=[],wasDead=false;
@@ -1011,7 +1011,8 @@ function sizeBezel(){
   bz.style.height=Math.round(h)+'px';
 }
 const ro=new ResizeObserver(()=>fit());ro.observe($('board'));
-function placeHud(){const gb=document.querySelector('.gb'),hud=document.querySelector('.hud'),scr=$('scr');if(!gb||!hud||!scr)return;
+let wasLand=null;function landNudge(){const land=innerWidth>innerHeight,t=$('tip');if(!t||!document.documentElement.classList.contains('gbm'))return;if(land&&$('cc'))$('cc').classList.remove('on');if(land&&wasLand!==true&&!voiceOn){t.textContent='NO CAPTIONS IN LANDSCAPE \u00b7 TURN VOICE ON';t.classList.remove('off');setTimeout(()=>t.classList.add('off'),4500)}wasLand=land}
+function placeHud(){landNudge();const gb=document.querySelector('.gb'),hud=document.querySelector('.hud'),scr=$('scr');if(!gb||!hud||!scr)return;
   if(innerWidth>innerHeight){if(hud.parentNode!==gb){gb.append(hud)}const cr=$('cross');if(cr)gb.style.setProperty('--sideW',Math.max(110,cr.getBoundingClientRect().right-12)+'px')}
   else if(hud.parentNode!==scr){scr.insertBefore(hud,scr.firstChild)}}
 const settle=()=>{placeHud();sizeBezel();[120,350,800].forEach(t=>setTimeout(()=>{sizeBezel();fit()},t))};addEventListener('orientationchange',settle);addEventListener('resize',settle);
@@ -1494,7 +1495,7 @@ if(matchMedia('(max-width:620px),(max-height:520px)').matches){
   document.querySelectorAll('#cross button').forEach(b=>b.innerHTML={U:'&#9650;',D:'&#9660;',L:'&#9664;',R:'&#9654;'}[b.dataset.d]);
   // captions: show while SPITE talks, then fade
   let ccT=null;
-  ccShow=t=>{clearTimeout(ccT);{const w=Math.max(120,$('cc').clientWidth-80);$('say').style.fontSize=Math.max(13,Math.min(21,Math.floor(3*w/(Math.max(1,t.length)*.56))))+'px';$('say').style.lineHeight='1.05'}if(!ccLand&&voiceOn&&innerWidth>innerHeight){$('cc').classList.remove('on');return}$('cc').classList.add('on');ccT=setTimeout(()=>$('cc').classList.remove('on'),2200+t.length*55)};
+  ccShow=t=>{clearTimeout(ccT);{const w=Math.max(120,$('cc').clientWidth-80);$('say').style.fontSize=Math.max(13,Math.min(21,Math.floor(3*w/(Math.max(1,t.length)*.56))))+'px';$('say').style.lineHeight='1.05'}if(innerWidth>innerHeight){$('cc').classList.remove('on');return}$('cc').classList.add('on');ccT=setTimeout(()=>$('cc').classList.remove('on'),2200+t.length*55)};
   setInterval(()=>$('led').classList.toggle('on',!!(talking||speaking)),120);
   if(!store.get('tipped',false)){setTimeout(()=>$('tip').classList.remove('off'),900);setTimeout(()=>{$('tip').classList.add('off');store.set('tipped',true)},7000)}
   // pause menu
@@ -1522,7 +1523,7 @@ if(matchMedia('(max-width:620px),(max-height:520px)').matches){
       {t:'SOUND FX',v:on(sfxOn),a:()=>$('sfx').click(),adj:()=>$('sfx').click()},
       {t:'VOICE',v:on(voiceOn),a:()=>$('voice').click(),adj:()=>$('voice').click()},
       {t:'SPITE VOICE',v:VP().name.toUpperCase(),a:()=>{cycVoice(1);render()},adj:d=>{cycVoice(d);render()}},
-      {t:'LANDSCAPE CAPTIONS',v:on(ccLand),a:togCCL,adj:togCCL},
+      {txt:'(Captions show in portrait only. In landscape, keep the voice on.)'},
       {t:'MUSIC VOL',v:pct(volM),a:()=>setVol('volM',volM*100+10),adj:d=>setVol('volM',volM*100+d*10)},
       {t:'VOICE VOL',v:pct(volV),a:()=>setVol('volV',volV*100+10),adj:d=>{setVol('volV',volV*100+d*10);$('volV').dispatchEvent(new Event('change'))}},
       {t:'BACK',a:()=>go('main',COOP?9:8)}];
@@ -1540,7 +1541,7 @@ if(matchMedia('(max-width:620px),(max-height:520px)').matches){
       {txt:'A waits a turn. B undoes. Hold SELECT to restart.'},
       {txt:'Classic has no robot. Easy protects crates on pads.'},
       {txt:'Ice slides crates. Arrows are one-way. Blue crates need blue pads. Plates reroute SPITE. Amber robot: a second SPITE.'},
-      {txt:'Hold SELECT to restart.'},
+      {txt:'Landscape gives bigger tiles but no captions. Turn the voice on to hear SPITE.'},
       {t:'BACK',a:()=>go('main',COOP?10:9)}];
     return [];
   }
@@ -1548,7 +1549,6 @@ if(matchMedia('(max-width:620px),(max-height:520px)').matches){
   function cycP(d){if(net){openOnl();return}const p=PLAY[(PLAY.indexOf(players)+(d||1)+3)%3];
     if(p==='online'){if(!roomNS){sayLocal("Online co-op isn't switched on in this copy.");return}document.querySelector('[data-p=online]').click();openOnl();return}
     document.querySelector('[data-p='+p+']').click();render()}
-  function togCCL(){ccLand=!ccLand;store.set('ccLand',ccLand);if(!ccLand&&innerWidth>innerHeight)$('cc').classList.remove('on');render()}
   function togMod(k){mods[k]=!mods[k];store.set('mods',mods);ui();render()}
   function togCC(){ccOn=!ccOn;store.set('cc',ccOn);if(!ccOn)$('cc').classList.remove('on');render()}
   function openOnl(){close();$('onl').classList.add('on');menuOpen=true;page='onl'}
