@@ -33,7 +33,7 @@ PERSONA = DATA.get("PERSONA", {})
 LEVELS, PAR, MODES, LINES = DATA["LEVELS"], DATA["PAR"], DATA["MODES"], DATA["LINES"]
 POOL = DATA.get("POOL", [])
 MECH_TIP = {"none": "", "ice": " Ice today. Crates slide until something stops them.", "oneway": " One-way doors. Follow the arrows or bounce off them.", "blue": " Blue crates only count on blue pads.", "plate": " Put a crate on the plate and my route changes.", "bot2": " Two robots today. I brought a friend. He's worse."}
-MODE_KEYS = ["classic", "easy", "spiteful", "mixed"]
+MODE_KEYS = ["classic", "easy", "spiteful"]
 COOP = False  # co-op is parked for now: set True to bring it back
 HINTS = DATA["HINTS"]
 CHANCE = {"slide": .5, "oneway": .6, "plate": .8, "push": .2, "botpush": .25, "wall": .35, "stuck": .45, "wait": .4, "botblocked": .5, "ontarget": .6, "botlocked": .5, "offtarget": .8, "bumpbot": .7, "bumpfriend": .7}
@@ -46,7 +46,6 @@ MODE_LINES = {
     "classic": "Classic mode. They've benched me. I'll be heckling from the sidelines, which honestly suits me.",
     "easy": "Easy mode. I'm not allowed to touch crates on targets. Training wheels, but for your dignity.",
     "spiteful": "Spiteful mode. Finally. Let's see how you do when I'm actually trying.",
-    "mixed": "Mixed mode. Sometimes I play, sometimes I just watch you struggle. You won't know which until it's too late.",
 }
 
 COL = {k: pygame.Color(v) for k, v in {
@@ -158,7 +157,7 @@ class Game:
 
     def eff(self, l=None):
         l = self.lvl if l is None else l
-        return ("classic" if l % 2 == 0 else "spiteful") if self.mode == "mixed" else self.mode
+        return self.mode
 
     def opt(self):
         return self.special["opt"][self.cur_mode] if self.special else PAR[self.cur_mode][self.lvl]
@@ -308,7 +307,7 @@ class Game:
         if not self.special or self.special["id"] != sp["id"]:
             self.restarts_here, self.hint_offered = 0, False
         self.special = sp
-        self.cur_mode = "spiteful" if self.mode == "mixed" else self.mode
+        self.cur_mode = self.mode
         self.begin(sp["lv"], quiet)
 
     def begin(self, lv, quiet):
@@ -828,7 +827,7 @@ class Game:
         if pg == "help":
             return [("~Push every crate onto a glowing green pad. You can push but never pull, one crate at a time.", "", None, None),
                     ("~SPITE takes one step along its red-dot route after each of your moves, and shoves any crate in its way. A level counts only when every pad is covered after SPITE moves.", "", None, None),
-                    ("~Classic: no robot, just heckling. Easy: SPITE won't touch crates on pads. Spiteful: anything goes. Mixed: alternates.", "", None, None),
+                    ("~Classic: no robot, just heckling. Easy: SPITE won't touch crates on pads. Spiteful: anything goes.", "", None, None),
                     ("~Tiles: ice slides crates until they hit something. Arrows are one-way doors for you, crates and SPITE. Blue crates only count on blue pads. A crate on a plate reroutes SPITE. The amber robot is a second SPITE.", "", None, None),
                     ("~Modes (in Levels): a daily puzzle, and endless puzzles matched to how you play. Solve in the fewest moves possible for a Perfect. Challenges unlock after level 21.", "", None, None),
                     ("~Keys: Arrows/WASD move, Space wait, Z undo, hold R to restart, H hint (caps a campaign level at 2 stars), L levels, M music, V voice, Esc settings, ? help, F11 fullscreen.", "", None, None),
@@ -909,7 +908,7 @@ class Game:
     def cyc_mode(self, d):
         if self.is_guest():
             return self.guard(lambda: None)
-        self.mode = MODE_KEYS[(MODE_KEYS.index(self.mode) + d) % 4]
+        self.mode = MODE_KEYS[(MODE_KEYS.index(self.mode) + d) % len(MODE_KEYS)]
         self.start(self.lvl, True)
         self.say(MODE_LINES[self.mode])
 
@@ -1420,7 +1419,7 @@ class Game:
         stat_r = bx - 10
         lvn = self.label()
         mv_txt = f"Moves {self.moves} / Par {self.par()}"
-        mode_txt = MODES[self.cur_mode] + (" (Mixed)" if self.mode == "mixed" else "") + (" +Challenge" if self.any_mod() and not self.special else "")
+        mode_txt = MODES[self.cur_mode] + (" +Challenge" if self.any_mod() and not self.special else "")
         turn_txt, turn_col = "", COL["ink"]
         if self.two() and not self.over:
             if self.net:
