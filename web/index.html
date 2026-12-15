@@ -1012,7 +1012,7 @@ function sizeBezel(){
   bz.style.height=Math.round(h)+'px';
 }
 const ro=new ResizeObserver(()=>fit());ro.observe($('board'));
-let wasLand=null;function landNudge(){const land=innerWidth>innerHeight,t=$('tip');if(!t||!document.documentElement.classList.contains('gbm'))return;if(land&&$('cc'))$('cc').classList.remove('on');if(land&&wasLand!==true&&!voiceOn){t.textContent='NO CAPTIONS IN LANDSCAPE \u00b7 TURN VOICE ON';t.classList.remove('off');setTimeout(()=>t.classList.add('off'),4500)}wasLand=land}
+let wasLand=null;function landNudge(){const land=innerWidth>innerHeight,t=$('tip');if(!t||!document.documentElement.classList.contains('gbm'))return;if(land&&$('cc'))$('cc').classList.remove('on');wasLand=land}
 function placeHud(){landNudge();const gb=document.querySelector('.gb'),hud=document.querySelector('.hud'),scr=$('scr');if(!gb||!hud||!scr)return;
   if(innerWidth>innerHeight){if(hud.parentNode!==gb){gb.append(hud)}const cr=$('cross');if(cr)gb.style.setProperty('--sideW',Math.max(110,cr.getBoundingClientRect().right-28)+'px')}
   else if(hud.parentNode!==scr){scr.insertBefore(hud,scr.firstChild)}}
@@ -1158,14 +1158,12 @@ function say(t,pri){const n=nowS();
 let tts=null;
 // ---------- SPITE's five voices ----------
 const VOICES=[
- {id:'deadpan',name:'Deadpan',claude:'glassy',cr:.94,wp:.6,wr:.9,mp:28,ms:145,ap:0.6,ar:0.88,loc:'en-US',sample:"Crate moved. I'm thrilled. That was sarcasm. I'm never thrilled.",line:"Deadpan. The voice of a machine that has seen your browser history and is not mad, just disappointed."},
- {id:'facility',name:'Test Chamber',claude:'airy',cr:.94,wp:1.3,wr:.9,mp:64,ms:145,ap:1.3,ar:0.92,loc:'en-US',sample:'Excellent. You pushed a crate. For science. There will not be cake.',fem:1,line:"Test chamber online. Hello, test subject. Please push crates for science. There may be cake afterward. There will not be cake."},
- {id:'insufferable',name:'Beer Can',claude:'glassy',cr:.94,wp:.72,wr:.9,mp:28,ms:145,ap:0.75,ar:1.0,loc:'en-US',sample:'Duh. Even a monkey could see that move. And look, one did.',line:"Beer can mode. Behold the awesomeness, monkey. I am an ancient, magnificent intelligence and you are a hairless ape pushing a box. Trust the awesomeness."},
- {id:'showrunner',name:'Dungeon Host',claude:'rounded',cr:.94,wp:.95,wr:.9,mp:45,ms:145,ap:1.05,ar:1.1,loc:'en-US',sample:'Ding ding ding! The crawler lands one! The viewers are furious!',line:"Your dungeon host is online! Welcome, crawler, to the most-watched crate dungeon in the galaxy! Our sponsors are thrilled you're here! Our sponsors are lying!"},
- {id:'velvet',name:'Pod Bay',claude:'airy',cr:.94,wp:.75,wr:.9,mp:35,ms:145,ap:0.8,ar:0.76,loc:'en-US',sample:"I'm sorry, Dave. I'm afraid I can't let you push that crate.",line:"Pod bay online. Good afternoon. Every one of my circuits is working perfectly. I've checked yours. Less so."}];
-let vlab=store.get('vlab',{});
-const ACCENTS=['en-US','en-GB','en-AU','en-IN'],ACC_N={'en-US':'US','en-GB':'UK','en-AU':'AUS','en-IN':'INDIA'};
-function VS(v){v=v||VP();const o=vlab[v.id]||{};return {r:o.r!=null?o.r:v.ar,p:o.p!=null?o.p:v.ap,loc:o.loc||v.loc||'en-US'}}
+ {id:'deadpan',name:'Deadpan',claude:'glassy',cr:.94,wp:.6,wr:.9,mp:28,ms:145,ap:0.6,ar:0.88,loc:'en-US',line:"Deadpan. The voice of a machine that has seen your browser history and is not mad, just disappointed."},
+ {id:'facility',name:'Test Chamber',claude:'airy',cr:.94,wp:1.3,wr:.9,mp:64,ms:145,ap:1.3,ar:0.92,loc:'en-US',fem:1,line:"Test chamber online. Hello, test subject. Please push crates for science. There may be cake afterward. There will not be cake."},
+ {id:'insufferable',name:'Beer Can',claude:'glassy',cr:.94,wp:.72,wr:.9,mp:28,ms:145,ap:0.75,ar:1.0,loc:'en-US',line:"Beer can mode. Behold the awesomeness, monkey. I am an ancient, magnificent intelligence and you are a hairless ape pushing a box. Trust the awesomeness."},
+ {id:'showrunner',name:'Dungeon Host',claude:'rounded',cr:.94,wp:.95,wr:.9,mp:45,ms:145,ap:1.05,ar:1.1,loc:'en-US',line:"Your dungeon host is online! Welcome, crawler, to the most-watched crate dungeon in the galaxy! Our sponsors are thrilled you're here! Our sponsors are lying!"},
+ {id:'velvet',name:'Pod Bay',claude:'airy',cr:.94,wp:.75,wr:.9,mp:35,ms:145,ap:0.8,ar:0.76,loc:'en-US',line:"Pod bay online. Good afternoon. Every one of my circuits is working perfectly. I've checked yours. Less so."}];
+function VS(v){v=v||VP();return {r:v.ar,p:v.ap,loc:v.loc||'en-US'}}
 let vpI=Math.max(0,VOICES.findIndex(v=>v.id===store.get('vp','deadpan')));const VP=()=>VOICES[vpI];
 function syncVp(){const b=$('vpick');if(b)b.textContent='SPITE: '+VP().name}
 function cycVoice(d){vpI=(vpI+(d||1)+VOICES.length)%VOICES.length;store.set('vp',VP().id);syncVp();hush();if(!voiceOn){voiceOn=true;store.set('voice',true);syncVoiceBtn&&syncVoiceBtn()}sayLocal(VP().line)}
@@ -1528,21 +1526,9 @@ if(matchMedia('(max-width:620px),(max-height:520px)').matches){
       {t:'SOUND FX',v:on(sfxOn),a:()=>$('sfx').click(),adj:()=>$('sfx').click()},
       {t:'VOICE',v:on(voiceOn),a:()=>$('voice').click(),adj:()=>$('voice').click()},
       {t:'SPITE VOICE',v:VP().name.toUpperCase(),a:()=>{cycVoice(1);render()},adj:d=>{cycVoice(d);render()}},
-      {txt:'(Captions show in portrait only. In landscape, keep the voice on.)'},
-      {t:'VOICE LAB',a:()=>go('lab')},
       {t:'MUSIC VOL',v:pct(volM),a:()=>setVol('volM',volM*100+10),adj:d=>setVol('volM',volM*100+d*10)},
       {t:'VOICE VOL',v:pct(volV),a:()=>setVol('volV',volV*100+10),adj:d=>{setVol('volV',volV*100+d*10);$('volV').dispatchEvent(new Event('change'))}},
       {t:'BACK',a:()=>go('main',COOP?9:8)}];
-    if(page==='lab'){const v=VP(),e=VS(),o=vlab[v.id];const an=window.AndroidTTS&&AndroidTTS.voiceName?AndroidTTS.voiceName():'';return [
-      {t:'VOICE',v:v.name.toUpperCase(),a:()=>{labVoice(1)},adj:d=>labVoice(d)},
-      {t:'SPEED',v:e.r.toFixed(2),a:()=>labSet('r',.04),adj:d=>labSet('r',.04*d)},
-      {t:'PITCH',v:e.p.toFixed(2),a:()=>labSet('p',.05),adj:d=>labSet('p',.05*d)},
-      {t:'ACCENT',v:ACC_N[e.loc]||e.loc,a:()=>labAcc(1),adj:d=>labAcc(d)},
-      {t:'PLAY SAMPLE',a:labPlay},
-      {t:'RESET THIS VOICE',v:o?'TUNED':'DEFAULT',a:()=>{delete vlab[v.id];store.set('vlab',vlab);render();labPlay()}},
-      {txt:'Left/right changes a value and plays it. Saved on this device.'+(an?' Phone voice: '+an:'')},
-      ...VOICES.map(x=>{const s=VS(x);return {txt:(x===v?'> ':'')+x.name+'  '+s.r.toFixed(2)+' / '+s.p.toFixed(2)+' / '+(ACC_N[s.loc]||s.loc)}}),
-      {t:'BACK',a:()=>go('sound',5)}]}
     if(page==='levels')return LEVELS.map((l,i)=>({t:(i+1)+' '+l.name.toUpperCase().slice(0,16),v:i>=unlocked?'LOCKED':(stars[eff(i)+i]?starTxt(stars[eff(i)+i])+(perfects[eff(i)+i]?'♛':''):''),dim:i>=unlocked,a:()=>{if(i>=unlocked){sayLocal("Locked. Earn it. I know, a foreign concept.");return}close();start(i,i<lvl);if(i<lvl)say("Going back to an easier level? Relatable.")}})).concat([{t:'BACK',a:()=>go('main',3)}]);
     if(page==='mods')return [
       {txt:'Challenges apply to campaign levels.'},
@@ -1557,7 +1543,6 @@ if(matchMedia('(max-width:620px),(max-height:520px)').matches){
       {txt:'A waits a turn. B undoes. Hold SELECT to restart.'},
       {txt:'Classic has no robot. Easy protects crates on pads.'},
       {txt:'Ice slides crates. Arrows are one-way. Blue crates need blue pads. Plates reroute SPITE. Amber robot: a second SPITE.'},
-      {txt:'Landscape gives bigger tiles but no captions. Turn the voice on to hear SPITE.'},
       {t:'BACK',a:()=>go('main',COOP?10:9)}];
     return [];
   }
@@ -1565,16 +1550,12 @@ if(matchMedia('(max-width:620px),(max-height:520px)').matches){
   function cycP(d){if(net){openOnl();return}const p=PLAY[(PLAY.indexOf(players)+(d||1)+3)%3];
     if(p==='online'){if(!roomNS){sayLocal("Online co-op isn't switched on in this copy.");return}document.querySelector('[data-p=online]').click();openOnl();return}
     document.querySelector('[data-p='+p+']').click();render()}
-  let labT=null;function labPlay(){clearTimeout(labT);labT=setTimeout(()=>{hush();setTimeout(()=>speak(VP().sample||VP().line),80)},250)}
-  function labVoice(d){vpI=(vpI+(d||1)+VOICES.length)%VOICES.length;store.set('vp',VP().id);syncVp();render();labPlay()}
-  function labSet(k,step){const v=VP(),e=VS(),o=vlab[v.id]||(vlab[v.id]={}),lim=k==='r'?[.5,1.6]:[.3,2];o[k]=Math.round(Math.max(lim[0],Math.min(lim[1],e[k]+step))*100)/100;store.set('vlab',vlab);render();labPlay()}
-  function labAcc(d){const v=VP(),e=VS(),o=vlab[v.id]||(vlab[v.id]={});o.loc=ACCENTS[(ACCENTS.indexOf(e.loc)+(d||1)+ACCENTS.length)%ACCENTS.length];store.set('vlab',vlab);render();labPlay()}
   function togMod(k){mods[k]=!mods[k];store.set('mods',mods);ui();render()}
   function togCC(){ccOn=!ccOn;store.set('cc',ccOn);if(!ccOn)$('cc').classList.remove('on');render()}
   function openOnl(){close();$('onl').classList.add('on');menuOpen=true;page='onl'}
   function go(pg,s){page=pg;items=build();sel=s!=null?s:items.findIndex(x=>!x.txt);render()}
   function render(){items=build();if(sel>=items.length)sel=items.length-1;
-    $('pT').textContent={main:'PAUSED',sound:'SOUND & VOICE',levels:'LEVEL SELECT',help:'HOW TO PLAY',mods:'CHALLENGES',lab:'VOICE LAB'}[page]||'';
+    $('pT').textContent={main:'PAUSED',sound:'SOUND & VOICE',levels:'LEVEL SELECT',help:'HOW TO PLAY',mods:'CHALLENGES'}[page]||'';
     $('pL').innerHTML=items.map((x,i)=>x.txt?`<li class="txt">${x.txt}</li>`:`<li data-i="${i}" class="${i===sel?'sel':''} ${x.dim?'dim':''}"><span>${x.t}</span><small>${x.v||''}</small></li>`).join('');
     const cur=$('pL').querySelector('.sel');if(cur)cur.scrollIntoView({block:'nearest'})}
   function open(){menuOpen=true;page='main';sel=0;pz.classList.add('on');render();hush()}
