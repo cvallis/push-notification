@@ -6,7 +6,7 @@ Sokoban, except the AI pushes back. A retro puzzle game with a snarky robot (SPI
 - A daily puzzle and an adaptive endless mode, drawn from 526 solver-checked levels (each rotated and mirrored, so over 4,000 variants).
 - Stars, plus a Perfect mark for matching the solver's minimum. Hints, dead-end warnings and resume.
 - Unlockable challenges after level 21: undo limit, exact par, memory.
-- Eleven SPITE voices with their own lines. SPITE gets rattled, then unhinged, the better you play.
+- Five SPITE voices (Deadpan, Test Chamber, Beer Can, Dungeon Host, Pod Bay) with their own lines. SPITE gets rattled, then unhinged, the better you play.
 
 Level tools are in `tools/`: the generator (`gen2.js`), shared rules engine (`engine2.js`), pool builder and a solution finder. They produced `POOL` and levels 22 to 41. Run with Node.
 

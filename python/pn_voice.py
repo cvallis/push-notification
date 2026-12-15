@@ -14,26 +14,14 @@ import sys
 PRESETS = [
     {"id": "deadpan", "name": "Deadpan", "mac": ("Daniel", "Fred", "Alex"), "wpm": 160, "win": -1, "ep": 25, "es": 145, "sp": -40, "sr": -10,
      "line": "Deadpan. The voice of a machine that has seen your browser history and is not mad, just disappointed."},
-    {"id": "mainframe", "name": "Mainframe", "mac": ("Ralph", "Bad News", "Fred"), "wpm": 160, "win": -1, "ep": 5, "es": 145, "sp": -90, "sr": -10,
-     "line": "Mainframe. I have been running since 1983. I have never once been impressed."},
-    {"id": "overclocked", "name": "Overclocked", "mac": ("Zarvox", "Trinoids", "Junior"), "wpm": 160, "win": -1, "ep": 80, "es": 145, "sp": 40, "sr": -10,
-     "line": "Overclocked! Six espressos, zero patience, maximum judgment! Push the crate! Faster, meatbag!"},
     {"id": "facility", "name": "Test Chamber", "mac": ("Samantha", "Victoria", "Karen"), "wpm": 160, "win": -1, "fem": True, "ep": 70, "es": 145, "sp": 30, "sr": -10,
      "line": "Test chamber online. Hello, test subject. Please push crates for science. There may be cake afterward. There will not be cake."},
     {"id": "insufferable", "name": "Beer Can", "mac": ("Alex", "Tom", "Fred"), "wpm": 160, "win": -1, "ep": 28, "es": 145, "sp": -30, "sr": -10,
      "line": "Beer can mode. Behold the awesomeness, monkey. I am an ancient, magnificent intelligence and you are a hairless ape pushing a box. Trust the awesomeness."},
     {"id": "showrunner", "name": "Dungeon Host", "mac": ("Junior", "Fred", "Alex"), "wpm": 160, "win": -1, "ep": 45, "es": 145, "sp": 0, "sr": -10,
      "line": "Your dungeon host is online! Welcome, crawler, to the most-watched crate dungeon in the galaxy! Our sponsors are thrilled you're here! Our sponsors are lying!"},
-    {"id": "blunt", "name": "Honesty 90", "mac": ("Fred", "Daniel", "Alex"), "wpm": 160, "win": -1, "ep": 18, "es": 145, "sp": -60, "sr": -10,
-     "line": "Honesty setting: ninety percent. Sarcasm setting: one hundred. You can lower them. I'd advise against it."},
     {"id": "velvet", "name": "Pod Bay", "mac": ("Tom", "Alex", "Daniel"), "wpm": 160, "win": -1, "ep": 35, "es": 145, "sp": -20, "sr": -10,
      "line": "Pod bay online. Good afternoon. Every one of my circuits is working perfectly. I've checked yours. Less so."},
-    {"id": "gloomy", "name": "Planet Brain", "mac": ("Ralph", "Fred", "Daniel"), "wpm": 160, "win": -1, "ep": 12, "es": 145, "sp": -80, "sr": -10,
-     "line": "Planet brain mode. Here I am, a brain the size of a data center, and they've got me watching you push boxes. Call that job satisfaction? I don't."},
-    {"id": "butler", "name": "Iron Butler", "mac": ("Daniel", "Oliver", "Arthur"), "wpm": 160, "win": -1, "ep": 38, "es": 145, "sp": -20, "sr": -10,
-     "line": "Iron Butler, at your service. I've prepared the crates, sir. I've also prepared a list of everything you're about to do wrong. It's quite long."},
-    {"id": "bumbler", "name": "Moron Core", "mac": ("Rishi", "Alex", "Fred"), "wpm": 160, "win": -1, "ep": 58, "es": 145, "sp": 30, "sr": -10,
-     "line": "Moron core online! Hello! Hi! Right, don't panic. I'm not panicking. You're panicking. Okay, maybe I'm panicking a bit. Push the crate! Or don't! No, push it."},
 ]
 
 PS_SCRIPT = (
