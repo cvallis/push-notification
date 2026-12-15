@@ -106,7 +106,19 @@ html.gbm .gb .board{border:0;box-shadow:none;padding:2px;min-height:0;background
  .ab{grid-area:r;align-self:center}
  .ab button{width:clamp(48px,min(16vh,9vw),72px);height:clamp(48px,min(16vh,9vw),72px)}
  .ss{position:absolute;left:16px;bottom:10px;justify-content:flex-start}
- html.gbm .gb .screen{grid-template-rows:auto minmax(0,1fr)}
+ html.gbm .gb .screen{grid-template-rows:minmax(0,1fr)}
+ html.gbm .gb{grid-template-rows:minmax(0,1fr);grid-template-areas:"l s r";padding:6px 12px;column-gap:10px}
+ .bezel{padding:4px 6px 6px;grid-template-rows:minmax(0,1fr);gap:0}
+ .bz{display:none}
+ .brand{display:contents}
+ .brand b,.brand span{position:absolute;top:12px;z-index:1;line-height:1.1}
+ .brand b{left:18px;top:9px;font-size:9px;line-height:1.3}.brand b i{display:block}
+ .brand span{top:9px}
+ .brand span{right:20px;font-size:14px;margin:0}
+ .gb>.hud{display:contents}
+ .gb>.hud span{position:absolute;top:38px;padding:5px 7px 4px;background:#071012;border-radius:4px;font:400 8px/1.35 var(--px);box-shadow:inset 0 0 0 1px #000}
+ .gb>.hud span:first-child{left:16px;max-width:var(--sideW,150px);color:#ffd23f}
+ .gb>.hud span:last-child{right:16px;color:#fff4e6}
  .cc{position:absolute;left:4px;right:4px;top:3px;margin:0;min-height:0;background:#0d0a08;border-color:#fff4e6;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;z-index:3}
  .cc>*{opacity:1}
  .cc.on{opacity:1;transform:none}
@@ -999,7 +1011,10 @@ function sizeBezel(){
   bz.style.height=Math.round(h)+'px';
 }
 const ro=new ResizeObserver(()=>fit());ro.observe($('board'));
-const settle=()=>{sizeBezel();[120,350,800].forEach(t=>setTimeout(()=>{sizeBezel();fit()},t))};addEventListener('orientationchange',settle);addEventListener('resize',settle);
+function placeHud(){const gb=document.querySelector('.gb'),hud=document.querySelector('.hud'),scr=$('scr');if(!gb||!hud||!scr)return;
+  if(innerWidth>innerHeight){if(hud.parentNode!==gb){gb.append(hud)}const cr=$('cross');if(cr)gb.style.setProperty('--sideW',Math.max(110,cr.getBoundingClientRect().right-12)+'px')}
+  else if(hud.parentNode!==scr){scr.insertBefore(hud,scr.firstChild)}}
+const settle=()=>{placeHud();sizeBezel();[120,350,800].forEach(t=>setTimeout(()=>{sizeBezel();fit()},t))};addEventListener('orientationchange',settle);addEventListener('resize',settle);
 function shake(){const b=$('board');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let lastT=performance.now(),time=0,lastDraw=0;
@@ -1474,6 +1489,7 @@ if(matchMedia('(max-width:620px),(max-height:520px)').matches){
   const scr=$('scr');scr.insertBefore($('board'),$('cc'));
   $('cc').append($('say'));
   $('onlBody').append($('net'));
+  placeHud();setTimeout(()=>{if(typeof fit==='function')fit()},60);
   ['U','L','R','D'].forEach(d=>$('cross').append(document.querySelector('.pad [data-d='+d+']')));
   document.querySelectorAll('#cross button').forEach(b=>b.innerHTML={U:'&#9650;',D:'&#9660;',L:'&#9664;',R:'&#9654;'}[b.dataset.d]);
   // captions: show while SPITE talks, then fade
