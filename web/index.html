@@ -1646,7 +1646,7 @@ if(!resumeGame())start(lvl);netUi();poke();
 // reveal once the layout has settled and the pixel fonts are in, so the first frame isn't a flash of the plain page
 {const d=document.documentElement,show=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>d.classList.remove('booting','gbm-pre'),90)));
  (document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,700))]):Promise.resolve()).then(show,show)}
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){const had=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded){reloaded=true;location.reload()}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
 }
 </script>
 </body>
