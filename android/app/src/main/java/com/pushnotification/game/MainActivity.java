@@ -75,7 +75,7 @@ public class MainActivity extends Activity {
             tts.speak(t, TextToSpeech.QUEUE_FLUSH, null, "spite");
         }
 
-        // SPITE's three voices: the page passes the preset's pitch and speech rate
+        // SPITE's voices: the page passes the preset's pitch and speech rate
         @JavascriptInterface
         public void speakWith(String text, float pitch, float rate) {
             if (!ttsReady || text == null) return;
@@ -92,6 +92,20 @@ public class MainActivity extends Activity {
             speakWith(text, pitch, rate);
         }
 
+        // Same, plus an accent like "en-GB": prefers an installed voice in that accent and gender
+        @JavascriptInterface
+        public void speakVoice(String text, float pitch, float rate, String gender, String lang) {
+            if (!ttsReady || text == null) return;
+            pickVoice("female".equals(gender), lang);
+            speakWith(text, pitch, rate);
+        }
+
+        // Name of the phone voice in use, shown in the Voice Lab
+        @JavascriptInterface
+        public String voiceName() {
+            return lastVoice == null ? "" : lastVoice.getName();
+        }
+
         @JavascriptInterface
         public void stop() {
             if (ttsReady) tts.stop();
@@ -99,26 +113,40 @@ public class MainActivity extends Activity {
     }
 
     // Google's offline English voices are named like en-us-x-iom-local; these codes are the male and female ones.
-    private static final String[] MALE = {"iom", "iol", "tpd", "tpc", "rjs", "gbd", "gbb", "iog"};
-    private static final String[] FEMALE = {"sfg", "iob", "tpf", "gba", "gbc", "gbg", "ioc"};
+    private static final String[] MALE = {"iom", "iol", "tpd", "tpc", "rjs", "gbd", "gbb", "iog", "aub", "aud", "end", "ahp"};
+    private static final String[] FEMALE = {"sfg", "iob", "tpf", "gba", "gbc", "gbg", "ioc", "aua", "auc", "ena", "cxx"};
     private Voice lastVoice;
 
-    private void pickVoice(boolean female) {
+    private void pickVoice(boolean female) { pickVoice(female, null); }
+
+    // lang like "en-GB". Tries: that accent + gender, then that accent, then gender in any English accent.
+    private void pickVoice(boolean female, String lang) {
         try {
             Set<Voice> voices = tts.getVoices();
             if (voices == null) return;
+            String want = lang == null ? null : lang.toLowerCase(Locale.US).replace('_', '-');
             Voice best = null;
-            for (String code : female ? FEMALE : MALE) {
+            if (want != null) best = find(voices, female, want);
+            if (best == null && want != null) {
                 for (Voice v : voices) {
-                    String n = v.getName().toLowerCase(Locale.US);
-                    if (n.startsWith("en") && n.contains("-x-" + code) && !v.isNetworkConnectionRequired()) { best = v; break; }
+                    if (!v.isNetworkConnectionRequired() && v.getName().toLowerCase(Locale.US).startsWith(want)) { best = v; break; }
                 }
-                if (best != null) break;
             }
+            if (best == null) best = find(voices, female, "en");
             if (best != null && !best.equals(lastVoice)) { tts.setVoice(best); lastVoice = best; }
         } catch (Exception ignored) {
             // keep whatever voice the phone uses
         }
+    }
+
+    private Voice find(Set<Voice> voices, boolean female, String prefix) {
+        for (String code : female ? FEMALE : MALE) {
+            for (Voice v : voices) {
+                String n = v.getName().toLowerCase(Locale.US);
+                if (n.startsWith(prefix) && n.contains("-x-" + code) && !v.isNetworkConnectionRequired()) return v;
+            }
+        }
+        return null;
     }
 
     // Keeps the screen on while someone is playing; the page calls keepAwake(seconds) on every input.

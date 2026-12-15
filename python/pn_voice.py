@@ -14,13 +14,13 @@ import sys
 PRESETS = [
     {"id": "deadpan", "name": "Deadpan", "mac": ("Daniel", "Fred", "Alex"), "wpm": 160, "win": -1, "ep": 25, "es": 145, "sp": -40, "sr": -10,
      "line": "Deadpan. The voice of a machine that has seen your browser history and is not mad, just disappointed."},
-    {"id": "facility", "name": "Test Chamber", "mac": ("Samantha", "Victoria", "Karen"), "wpm": 160, "win": -1, "fem": True, "ep": 70, "es": 145, "sp": 30, "sr": -10,
+    {"id": "facility", "name": "Test Chamber", "mac": ("Samantha", "Victoria", "Karen"), "wpm": 168, "win": 0, "fem": True, "ep": 70, "es": 152, "sp": 30, "sr": -5,
      "line": "Test chamber online. Hello, test subject. Please push crates for science. There may be cake afterward. There will not be cake."},
-    {"id": "insufferable", "name": "Beer Can", "mac": ("Alex", "Tom", "Fred"), "wpm": 160, "win": -1, "ep": 28, "es": 145, "sp": -30, "sr": -10,
+    {"id": "insufferable", "name": "Beer Can", "mac": ("Alex", "Tom", "Fred"), "wpm": 182, "win": 1, "ep": 28, "es": 165, "sp": -30, "sr": 0,
      "line": "Beer can mode. Behold the awesomeness, monkey. I am an ancient, magnificent intelligence and you are a hairless ape pushing a box. Trust the awesomeness."},
-    {"id": "showrunner", "name": "Dungeon Host", "mac": ("Junior", "Fred", "Alex"), "wpm": 160, "win": -1, "ep": 45, "es": 145, "sp": 0, "sr": -10,
+    {"id": "showrunner", "name": "Dungeon Host", "mac": ("Junior", "Fred", "Alex"), "wpm": 195, "win": 2, "ep": 45, "es": 178, "sp": 0, "sr": 10,
      "line": "Your dungeon host is online! Welcome, crawler, to the most-watched crate dungeon in the galaxy! Our sponsors are thrilled you're here! Our sponsors are lying!"},
-    {"id": "velvet", "name": "Pod Bay", "mac": ("Tom", "Alex", "Daniel"), "wpm": 160, "win": -1, "ep": 35, "es": 145, "sp": -20, "sr": -10,
+    {"id": "velvet", "name": "Pod Bay", "mac": ("Tom", "Alex", "Daniel"), "wpm": 135, "win": -3, "ep": 35, "es": 120, "sp": -20, "sr": -30,
      "line": "Pod bay online. Good afternoon. Every one of my circuits is working perfectly. I've checked yours. Less so."},
 ]
 
