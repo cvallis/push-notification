@@ -109,7 +109,9 @@ html.gbm .gb .board{border:0;box-shadow:none;padding:2px;min-height:0;background
  html.gbm .gb .screen{grid-template-rows:minmax(0,1fr)}
  html.gbm .gb{grid-template-rows:minmax(0,1fr);grid-template-areas:"l s r";padding:6px 12px;column-gap:10px}
  .bezel{padding:4px 6px 6px;grid-template-rows:minmax(0,1fr);gap:0}
- .bz{display:none}
+ .bezel{position:relative}
+ .bz{position:absolute;left:-10px;top:16px;bottom:74px;width:8px;flex-direction:column;align-items:center;gap:7px;overflow:visible}
+ .bz i{flex:1;width:2px;height:auto}
  .brand{display:contents}
  .brand b,.brand span{position:absolute;top:12px;z-index:1;line-height:1.1}
  .brand b{left:18px;top:9px;font-size:9px;line-height:1.3}.brand b i{display:block}
@@ -1013,7 +1015,7 @@ function sizeBezel(){
 const ro=new ResizeObserver(()=>fit());ro.observe($('board'));
 let wasLand=null;function landNudge(){const land=innerWidth>innerHeight,t=$('tip');if(!t||!document.documentElement.classList.contains('gbm'))return;if(land&&$('cc'))$('cc').classList.remove('on');if(land&&wasLand!==true&&!voiceOn){t.textContent='NO CAPTIONS IN LANDSCAPE \u00b7 TURN VOICE ON';t.classList.remove('off');setTimeout(()=>t.classList.add('off'),4500)}wasLand=land}
 function placeHud(){landNudge();const gb=document.querySelector('.gb'),hud=document.querySelector('.hud'),scr=$('scr');if(!gb||!hud||!scr)return;
-  if(innerWidth>innerHeight){if(hud.parentNode!==gb){gb.append(hud)}const cr=$('cross');if(cr)gb.style.setProperty('--sideW',Math.max(110,cr.getBoundingClientRect().right-12)+'px')}
+  if(innerWidth>innerHeight){if(hud.parentNode!==gb){gb.append(hud)}const cr=$('cross');if(cr)gb.style.setProperty('--sideW',Math.max(110,cr.getBoundingClientRect().right-28)+'px')}
   else if(hud.parentNode!==scr){scr.insertBefore(hud,scr.firstChild)}}
 const settle=()=>{placeHud();sizeBezel();[120,350,800].forEach(t=>setTimeout(()=>{sizeBezel();fit()},t))};addEventListener('orientationchange',settle);addEventListener('resize',settle);
 function shake(){const b=$('board');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}
@@ -1141,7 +1143,7 @@ function fitName(el,max,min){if(!el)return;el.style.whiteSpace='nowrap';el.style
 function refitNames(){fitName(document.getElementById('hL'),8,6);fitName(document.getElementById('dL'),11,8)}
 try{document.fonts&&document.fonts.ready.then(refitNames)}catch(e){}addEventListener('resize',()=>setTimeout(refitNames,60));
 // ---------- talking ----------
-let tw=null,sayN=0,sayT='',speaking=false,ccShow=()=>{};
+let tw=null,sayN=0,sayT='',heardT='',speaking=false,ccShow=()=>{};
 function sayLocal(t){
   const el=$('say');clearInterval(tw);
   if(reduce){el.textContent=t}else{let i=0;el.textContent='';talking=1;tw=setInterval(()=>{++i;el.textContent=agit>.6&&i<t.length?[...t.slice(0,i)].map(c=>c!==' '&&Math.random()<agit*.18?'#%&@!?*'[Math.floor(Math.random()*7)]:c).join(''):t.slice(0,i);if(i>=t.length){clearInterval(tw);talking=0}},20)}
@@ -1167,7 +1169,7 @@ function syncVp(){const b=$('vpick');if(b)b.textContent='SPITE: '+VP().name}
 function cycVoice(d){vpI=(vpI+(d||1)+VOICES.length)%VOICES.length;store.set('vp',VP().id);syncVp();hush();if(!voiceOn){voiceOn=true;store.set('voice',true);syncVoiceBtn&&syncVoiceBtn()}sayLocal(VP().line)}
 function speak(t){
   if(window.AndroidTTS){try{AndroidTTS.speakAs?AndroidTTS.speakAs(t,Math.min(2,VP().ap+vPitch()),Math.min(2,VP().ar*vRate()),VP().fem?'female':'male'):AndroidTTS.speakWith?AndroidTTS.speakWith(t,Math.min(2,VP().ap+vPitch()),Math.min(2,VP().ar*vRate())):AndroidTTS.speak(t)}catch(e){}return}
-  if(tts){setVoiceInfo('Voice: Claude voice');(speaking=true,tts.speak(t,{voice:VP().claude,rate:Math.min(1.5,VP().cr*vRate())}).finally(()=>{speaking=false})).catch(e=>{const c=(e&&e.code)||'error';
+  if(tts){setVoiceInfo('Voice: Claude voice');(speaking=true,tts.speak(t,{voice:VP().claude,rate:Math.min(1.5,VP().cr*vRate())}).then(()=>{heardT=t}).finally(()=>{speaking=false})).catch(e=>{const c=(e&&e.code)||'error';
     if(c==='busy'||c==='rate_limited'){setVoiceInfo('Claude voice is busy. Using the browser voice for now.');webSpeak(t);return}
     tts=null;setVoiceInfo('Claude voice not available here ('+c+'). Switching to the browser voice.');webSpeak(t)});return}
   webSpeak(t);
@@ -1200,7 +1202,7 @@ function webSpeak(t){
     const v=(VP().fem&&en.find(v=>/samantha|victoria|karen|serena|google uk english female|\bfemale\b|zira/i.test(v.name)))||en.find(v=>/daniel|fred|google uk english male|\bmale\b/i.test(v.name))||en[0]||vs[0];
     if(v){u.voice=v;u.lang=v.lang}else u.lang='en-US';
     u.rate=Math.min(2,VP().wr*vRate());u.pitch=Math.min(2,VP().wp+vPitch());u.volume=Math.max(.05,volV);
-    u.onend=()=>{speaking=false};let started=false;u.onstart=()=>{started=true;speaking=true;setVoiceInfo('Voice: browser ('+(v?v.name:'default')+')')};
+    u.onend=()=>{speaking=false};let started=false;u.onstart=()=>{started=true;speaking=true;heardT=t;setVoiceInfo('Voice: browser ('+(v?v.name:'default')+')')};
     u.onerror=e=>{if(e.error==='not-allowed')noVoice('blocked');else if(e.error!=='interrupted'&&e.error!=='canceled'){useRetro=true;retroSpeak(t)}};
     s.resume();s.speak(u);
     setTimeout(()=>{if(!started&&voiceOn&&!useRetro){useRetro=true;try{s.cancel()}catch(x){}retroSpeak(t)}},3500);
@@ -1440,7 +1442,8 @@ $('music').addEventListener('click',()=>{setMusic(!musicOn)});
 $('sfx').addEventListener('click',()=>{sfxOn=!sfxOn;store.set('sfx',sfxOn);const b=$('sfx');b.setAttribute('aria-pressed',sfxOn);b.textContent=sfxOn?'SFX':'SFX off';if(sfxOn)sfx('target')});
 const syncVoiceBtn=()=>{const b=$('voice');b.setAttribute('aria-pressed',voiceOn);b.textContent=voiceOn?'Voice on':'Voice'};
 addEventListener('pointerdown',()=>keepAwake(),{capture:true});addEventListener('keydown',()=>keepAwake(),{capture:true});
-const firstGesture=()=>{if(gestured)return;gestured=true;audio();if(voiceOn&&sayT)speak(sayT)};
+// Replay the last line on first tap only if the browser blocked it (Android TTS never needs a tap)
+const firstGesture=()=>{if(gestured)return;gestured=true;audio();if(voiceOn&&sayT&&!window.AndroidTTS&&!speaking&&heardT!==sayT)speak(sayT)};
 addEventListener('pointerdown',firstGesture,{capture:true});addEventListener('keydown',firstGesture,{capture:true});
 $('vpick').addEventListener('click',()=>cycVoice(1));syncVp();
 $('voice').addEventListener('click',()=>{voiceOn=!voiceOn;store.set('voice',voiceOn);const b=$('voice');b.setAttribute('aria-pressed',voiceOn);b.textContent=voiceOn?'Voice on':'Voice';
