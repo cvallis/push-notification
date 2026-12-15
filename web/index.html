@@ -109,18 +109,15 @@ html.gbm .gb .board{border:0;box-shadow:none;padding:2px;min-height:0;background
  html.gbm .gb .screen{grid-template-rows:minmax(0,1fr)}
  html.gbm .gb{grid-template-rows:minmax(0,1fr);grid-template-areas:"l s r";padding:6px 12px;column-gap:10px}
  .bezel{padding:4px 6px 6px;grid-template-rows:minmax(0,1fr);gap:0}
- .bezel{position:relative}
- .bz{position:absolute;left:-10px;top:16px;bottom:74px;width:8px;flex-direction:column;align-items:center;gap:7px;overflow:visible}
- .bz i{flex:1;width:2px;height:auto}
+ .bz{display:none}
  .brand{display:contents}
- .brand b,.brand span{position:absolute;top:12px;z-index:1;line-height:1.1}
- .brand b{left:18px;top:9px;font-size:9px;line-height:1.3}.brand b i{display:block}
- .brand span{top:9px}
- .brand span{right:20px;font-size:14px;margin:0}
- .gb>.hud{display:contents}
- .gb>.hud span{position:absolute;top:38px;padding:5px 7px 4px;background:#071012;border-radius:4px;font:400 8px/1.35 var(--px);box-shadow:inset 0 0 0 1px #000}
- .gb>.hud span:first-child{left:16px;max-width:var(--sideW,150px);color:#ffd23f}
- .gb>.hud span:last-child{right:16px;color:#fff4e6}
+ .brand b,.brand span{position:absolute;right:20px;z-index:1;text-align:right;margin:0}
+ .brand b{top:10px;font-size:9px;line-height:1.3}.brand b i{display:block}
+ .brand span{top:38px;font-size:14px;line-height:1}
+ .gb>.hud{position:absolute;left:14px;top:12px;width:var(--sideW,150px);box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:7px 9px 6px;background:#071012;border-radius:6px;box-shadow:inset 0 0 0 1px #000,0 1px 0 rgba(255,255,255,.06);z-index:1}
+ .gb>.hud span{font:400 8px/1.35 var(--px)}
+ .gb>.hud span:first-child{color:#ffd23f;white-space:normal!important;font-size:8px!important;overflow-wrap:break-word}
+ .gb>.hud span:last-child{color:#fff4e6}.gb>.hud span:last-child::before{content:'MOVES ';color:#8c8a86}
  .cc{position:absolute;left:4px;right:4px;top:3px;margin:0;min-height:0;background:#0d0a08;border-color:#fff4e6;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;z-index:3}
  .cc>*{opacity:1}
  .cc.on{opacity:1;transform:none}
