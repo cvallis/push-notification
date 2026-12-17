@@ -77,9 +77,9 @@ def make_crate(lit, blue=False):
 
 # one look per level band, matching the three music tracks
 THEMES = [
-    {'name': 'Office carpet', 'cap': '#3b2420', 'capT': '#331e19', 'rimT': '#6e3a2a', 'rimS': '#4e2c20'},
-    {'name': 'Cubicle farm', 'cap': '#262d33', 'capT': '#21272c', 'rimT': '#8a949b', 'rimS': '#454f56'},
-    {'name': 'Server room', 'cap': '#1d2228', 'capT': '#191d22', 'rimT': '#3e4752', 'rimS': '#2a3139'},
+    {'name': 'Office carpet', 'cap': '#2a1814', 'capT': '#231310', 'rimT': '#6e3a2a', 'rimS': '#4e2c20'},
+    {'name': 'Cubicle farm', 'cap': '#171b1f', 'capT': '#13161a', 'rimT': '#8a949b', 'rimS': '#454f56'},
+    {'name': 'Server room', 'cap': '#0f1215', 'capT': '#0b0d10', 'rimT': '#3e4752', 'rimS': '#2a3139'},
 ]
 BW = 5
 VOIDC = '#07090b'
@@ -89,35 +89,35 @@ def floor_tile(s, ox, oy, x, y, th):
     r = hash2(x, y)
     f = lambda c, a, b, w, h: rect(s, c, ox + a, oy + b, w, h)
     if th == 0:  # office carpet
-        f('#1c4148', 0, 0, T, T)
+        f('#2b5d66', 0, 0, T, T)
         for i in range(22):
             v = hash2(x * 31 + i, y * 17 - i * 3)
-            f('#214c54' if v & 1 else '#173840', v % 16, (v >> 4) % 16, 1, 1)
+            f('#336b75' if v & 1 else '#245159', v % 16, (v >> 4) % 16, 1, 1)
         f('#183a40', 0, T - 1, T, 1); f('#183a40', T - 1, 0, 1, T)
         if r % 17 == 5:
             for a, b in ((6, 5), (7, 5), (8, 5), (5, 6), (9, 6), (5, 7), (9, 7), (6, 8), (7, 8), (8, 8)):
                 f('#3a4236', a, b, 1, 1)
     elif th == 1:  # cubicle linoleum
         alt = (x + y) % 2
-        f('#2f3c45' if alt else '#2a353e', 0, 0, T, T)
-        hl = '#37454f' if alt else '#323e47'
+        f('#4a5a66' if alt else '#42515c', 0, 0, T, T)
+        hl = '#566875' if alt else '#4e5f6b'
         f(hl, 0, 0, T, 1); f(hl, 0, 0, 1, T)
-        f('#1b2328', 0, T - 1, T, 1); f('#1b2328', T - 1, 0, 1, T)
+        f('#2a343c', 0, T - 1, T, 1); f('#2a343c', T - 1, 0, 1, T)
         for i in range(3):
             v = hash2(x * 3 + i, y * 5 - i)
-            f('#34414a' if alt else '#2e3a42', 2 + v % 11, 2 + (v >> 4) % 11, 1, 1)
+            f('#506170' if alt else '#485864', 2 + v % 11, 2 + (v >> 4) % 11, 1, 1)
         if r % 7 == 3:
             st = 3 + r % 7
-            f('#222b31', st, 9, 3, 1); f('#222b31', st + 3, 10, 2, 1)
+            f('#35424b', st, 9, 3, 1); f('#35424b', st + 3, 10, 2, 1)
     else:  # server room raised floor
-        f('#1b222b', 0, 0, T, T); f('#28323d', 0, 0, T, 1); f('#28323d', 0, 0, 1, T)
-        f('#10151b', 0, T - 1, T, 1); f('#10151b', T - 1, 0, 1, T)
+        f('#2e3a47', 0, 0, T, T); f('#40505f', 0, 0, T, 1); f('#40505f', 0, 0, 1, T)
+        f('#1a222b', 0, T - 1, T, 1); f('#1a222b', T - 1, 0, 1, T)
         if r % 3 == 0:
             for a in range(4, 12, 2):
                 for b in range(4, 12, 2):
-                    f('#11161c', a, b, 1, 1)
+                    f('#1b232c', a, b, 1, 1)
         else:
-            f('#161c24', 3, 3, 10, 10); f('#1f2731', 3, 3, 10, 1)
+            f('#28333f', 3, 3, 10, 10); f('#36434f', 3, 3, 10, 1)
         if r % 11 == 2:
             f('#3a3214', 2, T - 3, 12, 1)
 
