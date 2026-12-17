@@ -839,27 +839,27 @@ const hash=(x,y)=>(((x+11)*73856093)^((y+7)*19349663))>>>0;
 
 // ---------- setting per level band (matches the three music tracks) ----------
 const THEMES=[
- {name:'Office carpet',cap:'#3b2420',capT:'#331e19',rimT:'#6e3a2a',rimS:'#4e2c20'},
- {name:'Cubicle farm',cap:'#262d33',capT:'#21272c',rimT:'#8a949b',rimS:'#454f56'},
- {name:'Server room',cap:'#1d2228',capT:'#191d22',rimT:'#3e4752',rimS:'#2a3139'}];
+ {name:'Office carpet',cap:'#2a1814',capT:'#231310',rimT:'#6e3a2a',rimS:'#4e2c20'},
+ {name:'Cubicle farm',cap:'#171b1f',capT:'#13161a',rimT:'#8a949b',rimS:'#454f56'},
+ {name:'Server room',cap:'#0f1215',capT:'#0b0d10',rimT:'#3e4752',rimS:'#2a3139'}];
 let TH=THEMES[0],thI=0,leds=[];
 function floorTile(g,x,y){
   const r=hash(x,y),f=(c,a,b,w,h)=>{g.fillStyle=c;g.fillRect(a,b,w,h)};
   if(thI===0){ // office carpet: soft dithered pile, faint seams, the odd coffee stain
-    f('#1c4148',0,0,T,T);
-    for(let i=0;i<22;i++){const v=hash(x*31+i,y*17-i*3);f(v&1?'#214c54':'#173840',v%16,(v>>>4)%16,1,1)}
+    f('#2b5d66',0,0,T,T);
+    for(let i=0;i<22;i++){const v=hash(x*31+i,y*17-i*3);f(v&1?'#336b75':'#245159',v%16,(v>>>4)%16,1,1)}
     f('rgba(0,0,0,.16)',0,T-1,T,1);f('rgba(0,0,0,.16)',T-1,0,1,T);
     if(r%17===5){g.fillStyle='rgba(70,52,30,.45)';[[6,5],[7,5],[8,5],[5,6],[9,6],[5,7],[9,7],[6,8],[7,8],[8,8]].forEach(([a,b])=>g.fillRect(a,b,1,1))}
   }else if(thI===1){ // cubicle linoleum: checker tiles with grout and scuffs
-    const alt=(x+y)%2;f(alt?'#2f3c45':'#2a353e',0,0,T,T);
-    f(alt?'#37454f':'#323e47',0,0,T,1);f(alt?'#37454f':'#323e47',0,0,1,T);
-    f('#1b2328',0,T-1,T,1);f('#1b2328',T-1,0,1,T);
-    for(let i=0;i<3;i++){const v=hash(x*3+i,y*5-i);f(alt?'#34414a':'#2e3a42',2+v%11,2+(v>>>4)%11,1,1)}
-    if(r%7===3){const s=3+r%7;f('#222b31',s,9,3,1);f('#222b31',s+3,10,2,1)}
+    const alt=(x+y)%2;f(alt?'#4a5a66':'#42515c',0,0,T,T);
+    f(alt?'#566875':'#4e5f6b',0,0,T,1);f(alt?'#566875':'#4e5f6b',0,0,1,T);
+    f('#2a343c',0,T-1,T,1);f('#2a343c',T-1,0,1,T);
+    for(let i=0;i<3;i++){const v=hash(x*3+i,y*5-i);f(alt?'#506170':'#485864',2+v%11,2+(v>>>4)%11,1,1)}
+    if(r%7===3){const s=3+r%7;f('#35424b',s,9,3,1);f('#35424b',s+3,10,2,1)}
   }else{ // server room: raised floor panels with perforations
-    f('#1b222b',0,0,T,T);f('#28323d',0,0,T,1);f('#28323d',0,0,1,T);f('#10151b',0,T-1,T,1);f('#10151b',T-1,0,1,T);
-    if(r%3===0){for(let a=4;a<12;a+=2)for(let b=4;b<12;b+=2)f('#11161c',a,b,1,1)}
-    else{f('#161c24',3,3,10,10);f('#1f2731',3,3,10,1)}
+    f('#2e3a47',0,0,T,T);f('#40505f',0,0,T,1);f('#40505f',0,0,1,T);f('#1a222b',0,T-1,T,1);f('#1a222b',T-1,0,1,T);
+    if(r%3===0){for(let a=4;a<12;a+=2)for(let b=4;b<12;b+=2)f('#1b232c',a,b,1,1)}
+    else{f('#28333f',3,3,10,10);f('#36434f',3,3,10,1)}
     if(r%11===2){f('#3a3214',2,T-3,12,1)}
   }
 }
